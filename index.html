@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Notes Hub — Notes, Papers &amp; Syllabus for Engineering Students</title>
+  <meta name="description" content="Notes Hub: semester-wise notes, syllabus, model and previous year question papers, series exams, YouTube resources and quick revision for engineering students." />
+  <meta name="theme-color" content="#F8FAFF" />
+
+  <!-- Fonts: Bricolage Grotesque (headings), DM Sans (body), JetBrains Mono (code), Caveat (margin notes) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Apply saved theme before paint to avoid a flash -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('nh-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to content</a>
+
+  <!-- ===== Sticky navbar ===== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav">
+      <a class="brand" href="#/" aria-label="Notes Hub home">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span class="brand-name">Notes <mark>Hub</mark></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main">
+        <a href="#/" data-nav="home">Home</a>
+        <a href="#/departments" data-nav="departments">Departments</a>
+        <a href="#/calendar" data-nav="calendar">Calendar</a>
+        <a href="#/about" data-nav="about">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="search-trigger" type="button" data-action="search" aria-label="Search Notes Hub">
+          <span aria-hidden="true">🔍</span>
+          <span class="st-text">Search notes…</span>
+          <kbd>/</kbd>
+        </button>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+        <button class="icon-btn burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Page content (rendered by js/app.js) ===== -->
+  <main id="app" tabindex="-1"></main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true">N</span><span class="brand-name">Notes <mark>Hub</mark></span></a>
+        <p>All-in-one academic platform for engineering students.</p>
+        <p class="margin-note">notes that feel like a topper's notebook</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <h4>Explore</h4>
+        <a href="#/about">About</a>
+        <a href="#/page/contact">Contact</a>
+        <a href="#/page/feedback">Feedback</a>
+        <a href="#/calendar">Academic Calendar</a>
+      </nav>
+      <nav class="footer-links" aria-label="Legal and social">
+        <h4>Legal &amp; Social</h4>
+        <a href="#/page/privacy">Privacy Policy</a>
+        <a href="#/page/terms">Terms</a>
+        <a id="ghLink" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+        <a id="liLink" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> Notes Hub. All rights reserved.</span>
+      <span class="mono">made for ctrl+f at 2 a.m.</span>
+    </div>
+  </footer>
+
+  <!-- ===== Floating search button + overlay ===== -->
+  <button class="fab" type="button" data-action="search" aria-label="Search Notes Hub">🔍</button>
+
+  <div class="search-overlay" id="searchOverlay" hidden>
+    <div class="search-box" role="dialog" aria-modal="true" aria-label="Search Notes Hub">
+      <div class="search-input-row">
+        <span aria-hidden="true">🔍</span>
+        <input id="searchInput" type="text" inputmode="search" autocomplete="off" spellcheck="false"
+               placeholder="try: dbms module 4, os pyq, compiler syllabus…" aria-label="Search" />
+        <button class="kbd-btn" type="button" data-action="close-search" aria-label="Close search">esc</button>
+      </div>
+      <div class="search-results" id="searchResults" aria-live="polite"></div>
+      <div class="search-foot"><span>↑ ↓ to move</span><span>Enter to open</span><span>/ to search anywhere</span></div>
+    </div>
+  </div>
+
+  <!-- Modal + toast roots -->
+  <div class="modal-root" id="modalRoot"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
